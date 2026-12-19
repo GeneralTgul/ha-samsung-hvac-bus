@@ -29,19 +29,14 @@ class UnitEntity(Entity):
         self.unit = unit
         self._attr_unique_id = f"{hub.entry_id}_{unit.address}_{key}"
         kind = "Indoor unit" if unit.address.is_indoor else "Outdoor unit"
-        via = None
-        if unit.address.is_indoor:
-            outdoor = next((u for u in hub.state.units.values() if u.address.is_outdoor), None)
-            if outdoor is not None:
-                via = unit_identifier(hub, outdoor)
-        # Built in one go: device infos are dataclasses now, and setting a
-        # key afterwards is deprecated.
+        # No via_device: Home Assistant 2026.12 refuses to add an entity whose
+        # device info links to another device by identifier, and the indoor
+        # unit is often found before the outdoor unit anyway.
         self._attr_device_info = DeviceInfo(
             identifiers={unit_identifier(hub, unit)},
             manufacturer="Samsung",
             name=f"Samsung {kind.lower()} {unit.address}",
             model=kind,
-            **({"via_device": via} if via is not None else {}),
         )
 
     @property
