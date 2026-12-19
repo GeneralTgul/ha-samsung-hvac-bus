@@ -16,6 +16,31 @@ talks to the bus over TCP.
 
 Tested on: Samsung AR50F12C1CHNEE (Nordic Airise S2) with an Elfin EW11.
 
+**Should work on** any Samsung unit that talks NASA on F1/F2. Only the unit
+above has been tested with this integration; the rest is what other projects
+report, so treat it as likely, not proven:
+
+- **Expected, same family:** the other sizes of the AR50F series (Nordic
+  Airise S2), which share the indoor board.
+- **Wall units reported working over NASA** by the ESPHome project
+  ([compatibility list](https://github.com/omerfaruk-aran/esphome_samsung_hvac_bus/blob/main/docs_src/wiki/Compatibility.md)):
+  AR07TXFCAWKNEU, AR09TXFCAWKNEU, AR12TSFABWKNCV, AR12TSFACWKX,
+  AR24TXFCAWKN, AR24TXHZAWKNEU.
+- **Talk NASA, but more than one indoor unit or not an air conditioner:**
+  units are found automatically and each indoor unit gets its own entities,
+  but this has not been tried here. Multi-split and commercial: AJ026TN1DKG,
+  AJ080TXJ4KG, AC030KNZDCH/AA, AC071TNHDKG, AM040BXMDEH/EU (DVM S). EHS heat
+  pumps: AE090RNYDEG, AE090RXEDEG, AE120MXTPEH, AE160JXYDEH/EU; their water
+  and hot water values are not shown yet.
+- **Will not work:** units that use the older NonNASA protocol
+  (RJ100F5HXBA, AJ050NCJ2EG), and units without F1/F2 communication wires
+  (AR12BSEAMWKX). The ESPHome project's
+  [model checker](https://docs.samsung-hvac.aran.net.tr/wiki/model-checker/)
+  tells NASA and NonNASA apart.
+
+Got it working on another model? Open an issue with the model number, so it
+can go on the list.
+
 ## Why
 
 Samsung's own route into Home Assistant is the SmartThings cloud. This
