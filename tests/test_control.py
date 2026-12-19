@@ -357,3 +357,18 @@ def test_filter_reset_that_is_ignored_is_not_resent():
     unit, controller = asyncio.run(run())
     assert unit.requests() == [{Msg.FILTER_RESET: 1}]
     assert controller.stats.rejected == 1
+
+
+def test_reads_are_split_into_small_packets():
+    # A Read with 15 or more values gets no answer from an AR50F.
+    async def run():
+        state, unit, controller, _ = _setup()
+        controller.start()
+        controller.read(INDOOR, set(range(0x4000, 0x4000 + 23)))
+        await _drain(controller)
+        await controller.stop()
+        return unit
+
+    unit = asyncio.run(run())
+    sizes = [len(p.messages) for p in unit.sent if p.data_type == DataType.READ]
+    assert sizes == [10, 10, 3]
