@@ -36,7 +36,7 @@ link health (frames, CRC errors, reconnects) and the raw value of every message.
 | Two wires to F1/F2 | F1 → A, F2 → B on the EW11 |
 | 12 V supply | Many indoor units have 12 V on a spare connector; otherwise a small 230 V → 12 V module |
 
-![Wiring: F1 to A, 12 V to + and −, F2 to B](https://raw.githubusercontent.com/GeneralTgul/ha-samsung-hvac-bus/main/docs/images/wiring.svg)
+![Wiring: F1 to A, 12 V to + and −, F2 to B](https://raw.githubusercontent.com/GeneralTgul/ha-samsung-hvac-bus/main/docs/images/wiring.png)
 
 ![A finished installation in a Samsung AR50F wall unit](https://raw.githubusercontent.com/GeneralTgul/ha-samsung-hvac-bus/main/docs/images/installation.jpg)
 

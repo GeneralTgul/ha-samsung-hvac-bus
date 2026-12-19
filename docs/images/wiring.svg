@@ -28,8 +28,8 @@
 <rect x="305" y="90" width="80" height="44" fill="#e0245e"/><text x="345" y="117" fill="#fff">F2</text>
 <text x="90" y="152" fill="#10223a" font-size="12">brown</text>
 <text x="175" y="152" fill="#10223a" font-size="12">blue</text>
-<text x="260" y="152" fill="#10223a" font-size="12">black</text>
-<text x="345" y="152" fill="#10223a" font-size="12">grey</text>
+<text x="232" y="152" fill="#10223a" font-size="12">black</text>
+<text x="370" y="152" fill="#10223a" font-size="12">grey</text>
 </g>
 <g font-family="Inter,Arial,sans-serif" font-size="13" fill="#10223a">
 <rect x="75" y="340" width="16" height="16" fill="#f08bb4"/><text x="100" y="353">pin 10  pink  +12 V</text>
@@ -52,6 +52,6 @@
 <text x="360" y="292">brown</text>
 <text x="400" y="342">orange</text>
 <text x="300" y="400">green</text>
-<text x="665" y="240" font-size="12">network cable</text>
+<text x="660" y="232" font-size="12">network cable</text>
 </g>
 </svg>

@@ -49,7 +49,7 @@ Measure before you connect anything.
 | 3 | − | green | pin 9 of the spare connector (GND) |
 | 4 | B | brown | F2 |
 
-![Wiring: F1 to A, pin 10 to +, pin 9 to −, F2 to B](images/wiring.svg)
+![Wiring: F1 to A, pin 10 to +, pin 9 to −, F2 to B](images/wiring.png)
 
 1. Put each thin wire next to the existing wire under the F1 and F2 screws and
    tighten. Pull on the wire afterwards. Do not tin wire ends that go under a
