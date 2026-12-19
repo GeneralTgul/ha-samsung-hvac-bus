@@ -1,3 +1,5 @@
+![Samsung HVAC Bus (NASA) banner](https://raw.githubusercontent.com/GeneralTgul/ha-samsung-hvac-bus/main/assets/banner.png)
+
 # Samsung HVAC Bus (NASA) for Home Assistant
 
 Local, cloud-free integration for Samsung air conditioners and heat pumps that
