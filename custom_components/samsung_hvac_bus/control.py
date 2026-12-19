@@ -40,6 +40,10 @@ READBACK = (Msg.POWER, Msg.MODE, Msg.TARGET_TEMP, Msg.FAN_MODE, Msg.ALT_MODE,
 
 PRESET_FIELDS = (Msg.ALT_MODE, Msg.SILENCE)
 
+# An AR50F answers a Read with up to 14 values and ignores one with 15 or more
+# (tested 2026-12-19). Stay well below that.
+MAX_READ = 10
+
 # Commands that cannot be read back, and the value that shows they worked.
 CONFIRMED_BY = {Msg.FILTER_RESET: (Msg.FILTER_HOURS, 0)}
 
@@ -254,13 +258,21 @@ class Controller:
         _LOGGER.warning("%s refused %s (%s)", address, _fmt(values), why)
 
     async def _read(self, address: Address, numbers: set[int]) -> bool:
-        """Read values; a read changes nothing, so it may be repeated."""
+        """Read values, at most MAX_READ per packet; True when every packet was answered."""
+        ordered = sorted(numbers)
+        answered = True
+        for start in range(0, len(ordered), MAX_READ):
+            answered &= await self._read_packet(address, ordered[start:start + MAX_READ])
+        return answered
+
+    async def _read_packet(self, address: Address, numbers: list[int]) -> bool:
+        """One Read request; a read changes nothing, so it may be repeated."""
         if not numbers:
             return True
         for _ in range(READ_ATTEMPTS):
             self.stats.reads += 1
             reply = await self._transact(
-                address, DataType.READ, {n: 0 for n in sorted(numbers)}, self.read_timeout
+                address, DataType.READ, {n: 0 for n in numbers}, self.read_timeout
             )
             if reply is not None and reply.data_type == DataType.RESPONSE:
                 return True
