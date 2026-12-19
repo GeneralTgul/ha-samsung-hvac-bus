@@ -21,7 +21,7 @@ above has been tested with this integration; the rest is what other projects
 report, so treat it as likely, not proven:
 
 - **Expected, same family:** the other sizes of the AR50F series (Nordic
-  Airise S2), which share the indoor board.
+  Airise S2), which most likely use the same electronics.
 - **Wall units reported working over NASA** by the ESPHome project
   ([compatibility list](https://github.com/omerfaruk-aran/esphome_samsung_hvac_bus/blob/main/docs_src/wiki/Compatibility.md)):
   AR07TXFCAWKNEU, AR09TXFCAWKNEU, AR12TSFABWKNCV, AR12TSFACWKX,
