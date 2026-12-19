@@ -10,6 +10,7 @@ from homeassistant.components.climate import (
 )
 from homeassistant.const import UnitOfTemperature
 from homeassistant.core import HomeAssistant, callback
+from homeassistant.exceptions import HomeAssistantError
 from homeassistant.helpers.entity_platform import AddEntitiesCallback
 
 from . import SamsungBusConfigEntry
@@ -58,7 +59,9 @@ class SamsungClimate(UnitEntity, ClimateEntity):
     _attr_name = None  # the device name is enough
     _attr_temperature_unit = UnitOfTemperature.CELSIUS
     _attr_hvac_modes = [HVACMode.OFF, *MODES.values()]
-    _attr_supported_features = ClimateEntityFeature(0)
+    # Declared so Home Assistant shows the target temperature; setting it is
+    # refused until control is implemented.
+    _attr_supported_features = ClimateEntityFeature.TARGET_TEMPERATURE
     _attr_target_temperature_step = 0.5
     _attr_min_temp = 16
     _attr_max_temp = 30
@@ -103,3 +106,6 @@ class SamsungClimate(UnitEntity, ClimateEntity):
     def current_temperature(self) -> float | None:
         value = self.unit.get(Msg.ROOM_TEMP)
         return None if value is None else to_signed16(value) / 10
+
+    async def async_set_temperature(self, **kwargs) -> None:
+        raise HomeAssistantError("Samsung HVAC Bus 0.1 is read-only: control comes in a later version")
