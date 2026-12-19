@@ -73,8 +73,10 @@ has photos of each step, where to find 12 V and how to set up the EW11.
 Even parity matters: with no parity most frames arrive with CRC errors.
 
 Harden the bridge while you are in its web interface: change the admin
-password, use STA mode only (no access point), and turn off its cloud and
-discovery features. Give it a fixed address in your router.
+password, use STA mode only (no access point), and turn off its cloud features.
+Port 8899 accepts commands from anyone who can reach it, so let only Home
+Assistant reach it if your router can. Give it a fixed address in your router.
+The [installation guide](docs/installation.md#harden-the-ew11) has the details.
 
 ## Installation
 

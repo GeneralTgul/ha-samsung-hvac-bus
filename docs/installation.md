@@ -15,7 +15,8 @@ spare 12 V connector can differ: check your unit's installation manual.
 |---|---|
 | Elfin EW11 (or EW11A) with its RJ45 pigtail | the pigtail ends in a green four-screw terminal |
 | Two thin wires for the bus | from F1 and F2 to A and B |
-| Two **solid-core** wires for power | from an installation (wall) network cable; stranded patch-cable wire is too soft and can short |
+| Two **solid-core** wires for power | from an installation (wall) network cable: the solid conductors fit the 2.0 mm spare connector perfectly. Stranded patch-cable wire is too soft and can short |
+| A multimeter | to find the 12 V pins before connecting anything |
 | Optional: ferrules | make the thin wires hold under the F1/F2 screws |
 
 No 230 V to 12 V supply is needed on this unit: it has 12 V on a spare connector.
@@ -38,7 +39,13 @@ indoor and outdoor unit (9600 baud, 8 data bits, even parity).
 To the left hangs a loose white multi-pin connector (2.0 mm pitch, 14 holes)
 that is not plugged into anything. It is the Sub PBA connector for accessories.
 On this unit it has **+12 V on pin 10 (pink) and ground on pin 9 (white)**.
-Measure before you connect anything.
+
+**Measure before you connect anything.** The pin-out can differ between models
+and revisions. With the unit powered, set a multimeter to DC volts, put the
+black probe on a ground pin and touch the other pins with the red probe until
+you read about 12 V. Note which pins they are, then switch the power off at the
+fuse before wiring. Solid-core wire from an installation network cable pushes
+straight into the connector's holes and holds without a matching plug.
 
 ## 3. Wire it
 
@@ -88,9 +95,28 @@ Connect to the EW11's own access point, open its web interface and set:
 | Socket | TCP server, port 8899 |
 | Wi-Fi | STA (join your network) |
 
-Give it a fixed address in your router. While you are there: change the admin
-password, turn off the access point once it is on your network, and turn off
-the cloud and discovery features you do not use.
+Give it a fixed address in your router, then harden it (below).
+
+### Harden the EW11
+
+The EW11 ships with the login `admin`/`admin`, an open access point and cloud
+features. Out of the box anyone on your network, or near the unit, can change
+its settings. The steps below were done on the unit in the photos (firmware
+1.50.0), except the cloud setting, which is advice:
+
+- **Change the admin password.** Afterwards `admin`/`admin` must be refused.
+- **Wi-Fi mode STA only**, so its own access point is gone once it is on your
+  network.
+- **Cloud/IoT off** if your firmware shows it; Home Assistant only needs the
+  TCP server on port 8899.
+- **Telnet off** (it was already off on 1.50.0).
+- **Point DNS at your own resolver** instead of a public one.
+
+Two things cannot be turned off on 1.50.0: *SmartLink* (it only starts when the
+Reload button is held, so it needs physical access) and the discovery service
+on UDP port 48899. Port 8899 accepts commands from anyone who can reach it, so
+the best protection is a firewall rule in your router that lets only Home
+Assistant reach the EW11, or a separate network for IoT devices.
 
 ## 5. Add the integration
 
