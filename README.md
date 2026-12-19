@@ -35,6 +35,8 @@ For each **outdoor unit**:
 The fan, swing and preset names are the same as in Samsung's SmartThings
 integration, so automations written for it carry over.
 
+<img src="https://raw.githubusercontent.com/GeneralTgul/ha-samsung-hvac-bus/main/docs/images/device-page.png" alt="The indoor unit's device page in Home Assistant" width="360">
+
 Units are found automatically from the traffic on the bus. Diagnostics show the
 link health (frames, CRC errors, reconnects) and the raw value of every message.
 
