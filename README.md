@@ -36,6 +36,11 @@ integration exists because:
   errors, and the power sensor gave 12 values in a week, all 0 W. Over F1/F2 the unit
   reports its state the moment it changes, power about once a minute, and
   nothing leaves the house.
+- **The bus shows more than the cloud did.** The SmartThings integration
+  only gave the indoor unit's view. On the bus the outdoor unit talks too: its
+  outdoor temperature, current and error code, plus the evaporator
+  temperatures, the filter hours and when the unit is defrosting, none of
+  which SmartThings showed.
 
 ## What you get
 
