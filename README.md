@@ -1,5 +1,7 @@
 ![Samsung HVAC Bus (NASA) banner](https://raw.githubusercontent.com/GeneralTgul/ha-samsung-hvac-bus/main/assets/banner.png)
 
+[![Open your Home Assistant instance and open this repository in the store.](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=GeneralTgul&repository=ha-samsung-hvac-bus&category=integration)
+
 # Samsung HVAC Bus (NASA) for Home Assistant
 
 Local, cloud-free integration for Samsung air conditioners and heat pumps that
@@ -66,9 +68,9 @@ discovery features. Give it a fixed address in your router.
 
 ## Installation
 
-1. In Home Assistant, open the community store, add
-   `https://github.com/GeneralTgul/ha-samsung-hvac-bus` as a custom repository
-   (type: integration) and install it. Or copy `custom_components/samsung_hvac_bus`
+1. Click the button at the top to open this repository in your Home Assistant's
+   store, or add `https://github.com/GeneralTgul/ha-samsung-hvac-bus` there as a
+   custom repository (type: integration), and install it. Or copy `custom_components/samsung_hvac_bus`
    into your `config/custom_components` folder.
 2. Restart Home Assistant.
 3. Settings → Devices & services → Add integration → **Samsung HVAC Bus**.
