@@ -68,3 +68,21 @@ class BusState:
 
     def is_stale(self, unit: UnitState, max_age: float) -> bool:
         return self._clock() - unit.last_seen > max_age
+
+
+# Values that are never in notifications and have to be read every time.
+POLLED = (Msg.DISPLAY,)
+
+# Values the indoor entities show. The unit only sends a notification when
+# one changes, so after a restart or reload a steady value (the room
+# temperature in a calm room) would stay unknown: read whatever is missing.
+INDOOR_SHOWN = (
+    Msg.POWER, Msg.MODE, Msg.FAN_MODE, Msg.SWING_VERTICAL, Msg.SWING_HORIZONTAL,
+    Msg.ALT_MODE, Msg.THERMO, Msg.DEFROST, Msg.TARGET_TEMP, Msg.ROOM_TEMP,
+    Msg.EVA_IN_TEMP, Msg.EVA_OUT_TEMP, Msg.HUMIDITY,
+)
+
+
+def indoor_reads(unit: UnitState) -> set[int]:
+    """What to read from an indoor unit: the polled values and any shown value still missing."""
+    return set(POLLED) | {n for n in INDOOR_SHOWN if unit.reported(n) is None}

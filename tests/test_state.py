@@ -12,7 +12,7 @@ from samsung_hvac_bus.protocol import (
     Packet,
     PacketType,
 )
-from samsung_hvac_bus.state import BusState
+from samsung_hvac_bus.state import BusState, UnitState, indoor_reads
 
 INDOOR = Address.parse("20.00.00")
 OUTDOOR = Address.parse("10.00.00")
@@ -77,3 +77,14 @@ def test_stale():
     assert not state.is_stale(unit, 300)
     now[0] = 301.0
     assert state.is_stale(unit, 300)
+
+
+def test_indoor_reads_fills_what_is_missing():
+    # A calm room sends no room temperature after a reload, so it is read.
+    unit = UnitState(address=INDOOR)
+    assert Msg.ROOM_TEMP in indoor_reads(unit)
+    assert Msg.DISPLAY in indoor_reads(unit)
+    unit.values[Msg.ROOM_TEMP] = 192
+    reads = indoor_reads(unit)
+    assert Msg.ROOM_TEMP not in reads
+    assert Msg.DISPLAY in reads  # never in notifications, always read

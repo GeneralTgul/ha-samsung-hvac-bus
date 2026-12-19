@@ -13,14 +13,10 @@ from homeassistant.helpers.event import async_track_time_interval
 from .client import BusClient
 from .const import POLL_INTERVAL, SIGNAL_CONNECTION, SIGNAL_NEW_DEVICE, SIGNAL_UPDATE, STALE_AFTER
 from .control import Controller
-from .protocol import Address, Msg, Packet
-from .state import BusState, UnitState
+from .protocol import Address, Packet
+from .state import BusState, UnitState, indoor_reads
 
 _LOGGER = logging.getLogger(__name__)
-
-# Values that are never in notifications and have to be read.
-POLLED = (Msg.DISPLAY,)
-
 
 class BusHub:
     """One bridge, one bus, any number of units."""
@@ -63,7 +59,7 @@ class BusHub:
             return
         for unit in self.state.units.values():
             if unit.address.is_indoor:
-                self.controller.read(unit.address, POLLED)
+                self.controller.read(unit.address, indoor_reads(unit))
 
     @callback
     def _signal_update(self, address: Address) -> None:
@@ -83,7 +79,7 @@ class BusHub:
             _LOGGER.info("Found unit %s", unit.address)
             async_dispatcher_send(self.hass, SIGNAL_NEW_DEVICE.format(entry_id=self.entry_id), unit)
             if unit.address.is_indoor:
-                self.controller.read(unit.address, POLLED)
+                self.controller.read(unit.address, indoor_reads(unit))
         self._signal_update(unit.address)
 
     @callback
