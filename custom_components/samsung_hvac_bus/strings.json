@@ -1,0 +1,35 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "RS485 bridge on the F1/F2 bus",
+        "description": "The bridge (for example an Elfin EW11) must run as a TCP server at 9600 baud, 8 data bits, even parity, 1 stop bit.",
+        "data": {
+          "host": "Host",
+          "port": "Port"
+        },
+        "data_description": {
+          "host": "IP address or host name of the bridge.",
+          "port": "TCP port of the bridge (8899 on an EW11)."
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Could not connect to the bridge.",
+      "no_packets": "Connected, but no valid NASA packets arrived within 10 seconds. Check the wiring and that the bridge uses 9600 8E1.",
+      "unknown": "Unexpected error, see the log."
+    },
+    "abort": {
+      "already_configured": "This bridge is already set up."
+    }
+  },
+  "entity": {
+    "sensor": {
+      "room_temperature": { "name": "Room temperature" },
+      "evaporator_in_temperature": { "name": "Evaporator inlet temperature" },
+      "evaporator_out_temperature": { "name": "Evaporator outlet temperature" },
+      "outdoor_temperature": { "name": "Outdoor temperature" },
+      "error_code": { "name": "Error code" }
+    }
+  }
+}
