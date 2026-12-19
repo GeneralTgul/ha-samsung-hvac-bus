@@ -36,9 +36,16 @@ link health (frames, CRC errors, reconnects) and the raw value of every message.
 | Two wires to F1/F2 | F1 → A, F2 → B on the EW11 |
 | 12 V supply | Many indoor units have 12 V on a spare connector; otherwise a small 230 V → 12 V module |
 
+![Wiring: F1 to A, 12 V to + and −, F2 to B](https://raw.githubusercontent.com/GeneralTgul/ha-samsung-hvac-bus/main/docs/images/wiring.svg)
+
+![A finished installation in a Samsung AR50F wall unit](https://raw.githubusercontent.com/GeneralTgul/ha-samsung-hvac-bus/main/docs/images/installation.jpg)
+
 F1/F2 carries the bus between indoor and outdoor unit; it is low-voltage
 signalling, but it sits on the same terminal block as mains. **Switch off the
 breaker before opening the unit.**
+
+The step-by-step **[installation guide](https://github.com/GeneralTgul/ha-samsung-hvac-bus/blob/main/docs/installation.md)**
+has photos of each step, where to find 12 V and how to set up the EW11.
 
 ## EW11 settings
 
