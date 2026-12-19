@@ -22,9 +22,12 @@ Samsung's own route into Home Assistant is the SmartThings cloud. This
 integration exists because:
 
 - **I do not want to pay Samsung a monthly fee to control my own air
-  conditioner.** Samsung now offers SmartThings API access through plans. The
-  smallest, the Developer plan (100k API calls a month, personal use only), is
-  only offered in a few countries, and not in Sweden, where this unit is:
+  conditioner.** Since 4 November 2026 the SmartThings API requires a paid
+  plan, and existing integrations stopped working after 15 December 2026
+  ([Samsung's announcement](https://blog.smartthings.com/smartthings-updates/smartthings-api-additional-details-for-developers-and-business-partners/)).
+  The smallest plan, Developer, costs $4.99 a month for 100k API calls and
+  personal use only. It is only offered in a few countries, and not in Sweden,
+  where this unit is, so here the cloud route simply ended:
 
   <img src="https://raw.githubusercontent.com/GeneralTgul/ha-samsung-hvac-bus/main/docs/images/smartthings-developer-plan.png" alt="SmartThings Developer plan: Country Not Supported" width="420">
 
