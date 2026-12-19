@@ -4,8 +4,8 @@
 
 # Samsung HVAC Bus (NASA) for Home Assistant
 
-Local, cloud-free integration for Samsung air conditioners and heat pumps that
-talk Samsung's **NASA** protocol on the F1/F2 indoor–outdoor bus. An RS485 to
+Monitor your Samsung air conditioner or heat pump locally in Home Assistant, without a cloud account.
+It requires a unit that talks Samsung's **NASA** protocol on the F1/F2 indoor–outdoor bus. An RS485 to
 network bridge such as an **Elfin EW11** sits on F1/F2, and Home Assistant
 listens to the bus over TCP.
 
