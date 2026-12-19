@@ -29,17 +29,20 @@ class UnitEntity(Entity):
         self.unit = unit
         self._attr_unique_id = f"{hub.entry_id}_{unit.address}_{key}"
         kind = "Indoor unit" if unit.address.is_indoor else "Outdoor unit"
-        info = DeviceInfo(
+        via = None
+        if unit.address.is_indoor:
+            outdoor = next((u for u in hub.state.units.values() if u.address.is_outdoor), None)
+            if outdoor is not None:
+                via = unit_identifier(hub, outdoor)
+        # Built in one go: device infos are dataclasses now, and setting a
+        # key afterwards is deprecated.
+        self._attr_device_info = DeviceInfo(
             identifiers={unit_identifier(hub, unit)},
             manufacturer="Samsung",
             name=f"Samsung {kind.lower()} {unit.address}",
             model=kind,
+            **({"via_device": via} if via is not None else {}),
         )
-        if unit.address.is_indoor:
-            outdoor = next((u for u in hub.state.units.values() if u.address.is_outdoor), None)
-            if outdoor is not None:
-                info["via_device"] = unit_identifier(hub, outdoor)
-        self._attr_device_info = info
 
     @property
     def available(self) -> bool:

@@ -25,11 +25,43 @@
   },
   "entity": {
     "sensor": {
-      "room_temperature": { "name": "Room temperature" },
-      "evaporator_in_temperature": { "name": "Evaporator inlet temperature" },
-      "evaporator_out_temperature": { "name": "Evaporator outlet temperature" },
-      "outdoor_temperature": { "name": "Outdoor temperature" },
-      "error_code": { "name": "Error code" }
+      "room_temperature": {
+        "name": "Room temperature"
+      },
+      "evaporator_in_temperature": {
+        "name": "Evaporator inlet temperature"
+      },
+      "evaporator_out_temperature": {
+        "name": "Evaporator outlet temperature"
+      },
+      "outdoor_temperature": {
+        "name": "Outdoor temperature"
+      },
+      "error_code": {
+        "name": "Error code"
+      },
+      "current": {
+        "name": "Current"
+      }
+    },
+    "switch": {
+      "display": {
+        "name": "Display"
+      }
+    },
+    "climate": {
+      "samsung": {
+        "state_attributes": {
+          "preset_mode": {
+            "state": {
+              "none": "None",
+              "sleep": "Sleep",
+              "quiet": "Quiet",
+              "eco": "Eco"
+            }
+          }
+        }
+      }
     }
   }
 }

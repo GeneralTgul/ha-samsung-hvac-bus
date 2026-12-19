@@ -1,16 +1,19 @@
 """TCP link to an RS485-to-network bridge (for example an Elfin EW11).
 
 This module does not import Home Assistant, so it can be tested on its own.
-Version 0.1 only listens: nothing is ever written to the bus.
+It only writes what the controller hands it, one frame at a time, and only
+after the bus has been quiet for a while (the bridge does not echo what we
+send, so a collision cannot be seen; waiting for a gap makes it rare).
 """
 
 from __future__ import annotations
 
 import asyncio
 import logging
+import time
 from collections.abc import Callable
 
-from .const import BACKOFF_MAX, BACKOFF_MIN, CONNECT_TIMEOUT, IDLE_TIMEOUT
+from .const import BACKOFF_MAX, BACKOFF_MIN, CONNECT_TIMEOUT, IDLE_TIMEOUT, QUIET_GAP, QUIET_MAX_WAIT
 from .protocol import FrameDecoder, Packet
 
 _LOGGER = logging.getLogger(__name__)
@@ -25,6 +28,7 @@ class BusClient:
         port: int,
         on_packet: Callable[[Packet], None],
         on_connection: Callable[[bool], None] | None = None,
+        quiet_gap: float = QUIET_GAP,
     ) -> None:
         self.host = host
         self.port = port
@@ -36,6 +40,10 @@ class BusClient:
         self.connected = False
         self.reconnects = 0
         self.last_error: str | None = None
+        self.quiet_gap = quiet_gap
+        self.last_rx = 0.0
+        self.frames_sent = 0
+        self._send_lock = asyncio.Lock()
 
     async def start(self) -> None:
         if self._task is None:
@@ -84,6 +92,7 @@ class BusClient:
                     data = await asyncio.wait_for(reader.read(1024), IDLE_TIMEOUT)
                     if not data:
                         raise ConnectionError("connection closed by the bridge")
+                    self.last_rx = time.monotonic()
                     for packet in self.decoder.feed(data):
                         try:
                             self._on_packet(packet)
@@ -101,6 +110,24 @@ class BusClient:
             self.reconnects += 1
             await asyncio.sleep(backoff)
             backoff = min(backoff * 2, BACKOFF_MAX)
+
+
+    async def send(self, frame: bytes) -> None:
+        """Write one frame once the bus has been quiet for quiet_gap seconds."""
+        async with self._send_lock:
+            deadline = time.monotonic() + QUIET_MAX_WAIT
+            while True:
+                if self._writer is None or not self.connected:
+                    raise ConnectionError("not connected to the bridge")
+                quiet = time.monotonic() - self.last_rx
+                if quiet >= self.quiet_gap:
+                    break
+                if time.monotonic() > deadline:
+                    raise TimeoutError("the bus never went quiet")
+                await asyncio.sleep(self.quiet_gap - quiet)
+            self._writer.write(frame)
+            await self._writer.drain()
+            self.frames_sent += 1
 
 
 def _fresh_decoder(old: FrameDecoder) -> FrameDecoder:

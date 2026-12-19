@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+from dataclasses import asdict
 from typing import Any
 
 from homeassistant.core import HomeAssistant
@@ -23,7 +24,9 @@ async def async_get_config_entry_diagnostics(
             "crc_errors": client.decoder.crc_errors,
             "dropped_bytes": client.decoder.dropped_bytes,
             "packets": state.packets,
+            "frames_sent": client.frames_sent,
         },
+        "control": asdict(hub.controller.stats),
         "units": {
             str(address): {f"0x{number:04x}": value for number, value in sorted(unit.values.items())}
             for address, unit in state.units.items()

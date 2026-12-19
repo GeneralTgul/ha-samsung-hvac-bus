@@ -14,6 +14,7 @@ from homeassistant.components.sensor import (
 from homeassistant.const import (
     PERCENTAGE,
     EntityCategory,
+    UnitOfElectricCurrent,
     UnitOfEnergy,
     UnitOfPower,
     UnitOfTemperature,
@@ -72,6 +73,13 @@ OUTDOOR_SENSORS = (
                          native_unit_of_measurement=UnitOfEnergy.KILO_WATT_HOUR,
                          suggested_display_precision=1,
                          message=Msg.ENERGY_CONSUMPTION, convert=lambda raw: raw / 1000),
+    # Scale 0.1 A: 26 with 559 W reported at the same time (2.6 A at 230 V).
+    BusSensorDescription(key="current", device_class=SensorDeviceClass.CURRENT,
+                         state_class=SensorStateClass.MEASUREMENT,
+                         native_unit_of_measurement=UnitOfElectricCurrent.AMPERE,
+                         suggested_display_precision=1, entity_category=EntityCategory.DIAGNOSTIC,
+                         entity_registry_enabled_default=False,
+                         message=Msg.OUTDOOR_CURRENT, convert=lambda raw: raw / 10),
     BusSensorDescription(key="error_code", translation_key="error_code",
                          entity_category=EntityCategory.DIAGNOSTIC, message=Msg.ERROR_CODE),
 )

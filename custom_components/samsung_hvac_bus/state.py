@@ -24,8 +24,17 @@ class UnitState:
     address: Address
     values: dict[int, int] = field(default_factory=dict)
     last_seen: float = 0.0
+    # Values we asked for and that are not confirmed yet. Shown instead of
+    # the reported value until the controller confirms or drops them.
+    optimistic: dict[int, int] = field(default_factory=dict)
 
     def get(self, number: int) -> int | None:
+        if number in self.optimistic:
+            return self.optimistic[number]
+        return self.values.get(number)
+
+    def reported(self, number: int) -> int | None:
+        """The value the unit itself reported last, ignoring our requests."""
         return self.values.get(number)
 
 

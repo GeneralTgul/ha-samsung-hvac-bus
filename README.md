@@ -4,28 +4,36 @@
 
 # Samsung HVAC Bus (NASA) for Home Assistant
 
-Monitor your Samsung air conditioner or heat pump locally in Home Assistant, without a cloud account.
+Monitor and control your Samsung air conditioner or heat pump locally in Home Assistant, without a cloud account.
 It requires a unit that talks Samsung's **NASA** protocol on the F1/F2 indoor–outdoor bus. An RS485 to
 network bridge such as an **Elfin EW11** sits on F1/F2, and Home Assistant
-listens to the bus over TCP.
+talks to the bus over TCP.
 
-> **Status: 0.1, read-only.** The integration only listens. It never writes to
-> the bus. Control (power, mode, target temperature, fan, swing) comes in a
-> later version, after it has been tested on real hardware.
+> **Status: 0.2, control.** Power, mode, target temperature, fan, swing,
+> presets and the display light are sent over the bus. Each command was tried
+> on the unit below before it went in.
 
 Tested on: Samsung AR50F12C1CHNEE (Nordic Airise S2) with an Elfin EW11.
 
 ## What you get
 
 For each **indoor unit**:
-- a climate entity (mode, target temperature, room temperature, action)
+- a climate entity: on/off, mode (heat, cool, dry, fan only, auto), target
+  temperature in 0.5 °C steps, fan (auto, low, medium, high, turbo), swing
+  (off, vertical, horizontal, both), presets (none, sleep, quiet, eco), room
+  temperature and action (heating, idle, defrosting, ...)
+- a display switch (the light on the front of the unit)
 - room temperature, evaporator inlet and outlet temperatures
 - humidity (disabled by default: many wall units report a fixed value)
 
 For each **outdoor unit**:
 - outdoor temperature
 - power (W) and energy (kWh, for the energy dashboard)
+- current (A, disabled by default)
 - error code
+
+The fan, swing and preset names are the same as in Samsung's SmartThings
+integration, so automations written for it carry over.
 
 Units are found automatically from the traffic on the bus. Diagnostics show the
 link health (frames, CRC errors, reconnects) and the raw value of every message.
@@ -68,6 +76,8 @@ discovery features. Give it a fixed address in your router.
 
 ## Installation
 
+Requires Home Assistant 2026.12 or later.
+
 1. Click the button at the top to open this repository in your Home Assistant's
    store, or add `https://github.com/GeneralTgul/ha-samsung-hvac-bus` there as a
    custom repository (type: integration), and install it. Or copy `custom_components/samsung_hvac_bus`
@@ -87,11 +97,48 @@ discovery features. Give it a fixed address in your router.
 - A unit that has not been heard from for five minutes is shown as unavailable.
   If the bus is silent for a minute the connection is reopened.
 
+### Sending commands
+
+- Commands are sent from address `80.ff.00` as *Request* packets, one packet at
+  a time, and only after the bus has been quiet for 250 ms. Changes asked for
+  while a packet is on its way are merged into the next one.
+- The new value is shown at once and then confirmed by reading it back (a
+  *Read* request, answered within about 0.15 s). If the unit does not take
+  it, the entity goes back to the reported value and the log says why.
+- About one packet in ten gets no answer at all, whatever the gap before it.
+  A request without an ack is sent again only when the read-back still shows
+  the old value, at most three times. Nothing is resent blindly, since a unit
+  that received the first copy would act twice.
+- Power off and a mode change clear the preset. The unit ignores a fan speed
+  while a preset is active (it acknowledges and keeps the old one), so the
+  fan is sent after a preset is cleared and before a new one is set.
+- Turning the unit on takes power *and* mode: the mode alone does not switch
+  it on.
+- The display setting is not in the unit's notifications, so it is read when
+  the unit is found and every five minutes.
+- Diagnostics show the counters: confirmed, refused, lost, retries.
+
 ## Verified against real data
 
-Every message number and scale used here is checked by a test against a
-capture from a real unit (`tests/fixtures`). Information from other projects
-is treated as a hint until a test on real data confirms it.
+Every message number and scale used here is checked against a real unit
+(captures in `tests/fixtures`, and commands sent to the unit while watching
+the bus). Information from other projects is treated as a hint until it has
+been tried. On an AR50F12C1CHNEE, December 2026:
+
+| Message | Meaning | How it was verified |
+|---|---|---|
+| 0x4000 | power | off and on: acked, reported |
+| 0x4001 | mode: auto 0, cool 1, dry 2, fan 3, heat 4 | heat and fan only sent and reported; auto, cool and dry not tried |
+| 0x4006 | fan: auto 0, low 1, medium 2, high 3, turbo 4 | auto and low sent and reported; refused under a preset |
+| 0x4011, 0x407e | vertical and horizontal swing | each on and off, reported |
+| 0x4016 | display light | off and on, read back |
+| 0x4060 | preset: none 0, sleep 1, quiet 2, eco 7 | each sent and reported in heat mode; 9 (WindFree elsewhere) is acked but not applied |
+| 0x4201 | target temperature × 10 | 24.0 → 24.5 → 24.0, reported |
+| 0x4204 | room temperature × 10 | matched the old cloud history |
+| 0x8217 | outdoor current × 0.1 A | 2.6 A at the same time as 559 W |
+
+Not exposed yet because they are not verified: the beep setting, the filter
+alarm and reset, and 0x4046 (another quiet mode that clears 0x4060).
 
 ## Development
 

@@ -79,10 +79,12 @@ class Msg(IntEnum):
     FAN_MODE = 0x4006
     FAN_MODE_REAL = 0x4007
     SWING_VERTICAL = 0x4011
+    DISPLAY = 0x4016  # not in notifications: read with a Read request
     THERMO = 0x4028
     DEFROST = 0x402E
     SILENCE = 0x4046
     HUMIDITY = 0x4038
+    ALT_MODE = 0x4060  # the presets: none, sleep, quiet, eco
     SWING_HORIZONTAL = 0x407E
     TARGET_TEMP = 0x4201
     ROOM_TEMP = 0x4204
@@ -102,12 +104,23 @@ MODE_DRY = 2
 MODE_FAN = 3
 MODE_HEAT = 4
 
+# Preset values on the wire (0x4060), each accepted by an AR50F in heat mode.
+# 9 (WindFree in other projects) is acknowledged but not applied there.
+ALT_NONE = 0
+ALT_SLEEP = 1
+ALT_QUIET = 2
+ALT_ECO = 7
+
 # Fan values on the wire (0x4006). 0x4007 reports 10-15 for auto.
 FAN_AUTO = 0
 FAN_LOW = 1
 FAN_MID = 2
 FAN_HIGH = 3
 FAN_TURBO = 4
+
+
+# Our own address on the bus, the same one the ESPHome component uses.
+OWN_ADDRESS_TEXT = "80.ff.00"
 
 
 def crc16(data: bytes) -> int:
@@ -304,3 +317,27 @@ class FrameDecoder:
             except ValueError:
                 self.crc_errors += 1
         return packets
+
+
+OWN_ADDRESS = Address.parse(OWN_ADDRESS_TEXT)
+
+
+def build_packet(
+    destination: Address, data_type: int, packet_number: int, values: dict[int, int]
+) -> Packet:
+    """A packet from us: a Request to change values or a Read to fetch them.
+
+    For a Read the values are ignored and sent as 0, as the unit expects.
+    """
+    read = data_type == DataType.READ
+    return Packet(
+        source=OWN_ADDRESS,
+        destination=destination,
+        packet_info=True,
+        protocol_version=2,
+        retry_count=0,
+        packet_type=PacketType.NORMAL,
+        data_type=data_type,
+        packet_number=packet_number,
+        messages=[Message.make(number, 0 if read else value) for number, value in values.items()],
+    )
