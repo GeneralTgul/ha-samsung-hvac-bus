@@ -34,8 +34,10 @@ For each **outdoor unit**:
 
 The fan, swing and preset names are the same as in Samsung's SmartThings
 integration, so automations written for it carry over.
+[Example automations](docs/examples.md): night mode, day mode, off when
+nobody is home, and the energy dashboard.
 
-<img src="https://raw.githubusercontent.com/GeneralTgul/ha-samsung-hvac-bus/main/docs/images/device-page.png" alt="The indoor unit's device page in Home Assistant" width="360">
+<img src="https://raw.githubusercontent.com/GeneralTgul/ha-samsung-hvac-bus/main/docs/images/climate-dialog.png" alt="The climate entity: mode, preset, fan and swing" height="420"> <img src="https://raw.githubusercontent.com/GeneralTgul/ha-samsung-hvac-bus/main/docs/images/indoor-unit.png" alt="The indoor unit's entities" height="420"> <img src="https://raw.githubusercontent.com/GeneralTgul/ha-samsung-hvac-bus/main/docs/images/outdoor-unit.png" alt="The outdoor unit's entities" height="420">
 
 Units are found automatically from the traffic on the bus. Diagnostics show the
 link health (frames, CRC errors, reconnects) and the raw value of every message.
