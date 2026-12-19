@@ -9,11 +9,30 @@ It requires a unit that talks Samsung's **NASA** protocol on the F1/F2 indoor–
 network bridge such as an **Elfin EW11** sits on F1/F2, and Home Assistant
 talks to the bus over TCP.
 
-> **Status: 0.2, control.** Power, mode, target temperature, fan, swing,
-> presets and the display light are sent over the bus. Each command was tried
-> on the unit below before it went in.
+> **Status: 0.3, control and filter.** Power, mode, target temperature, fan,
+> swing, presets and the display light are sent over the bus, and the filter
+> hours, alarm and reset are read and sent the same way. Each command was
+> tried on the unit below before it went in.
 
 Tested on: Samsung AR50F12C1CHNEE (Nordic Airise S2) with an Elfin EW11.
+
+## Why
+
+Samsung's own route into Home Assistant is the SmartThings cloud. This
+integration exists because:
+
+- **I do not want to pay Samsung a monthly fee to control my own air
+  conditioner.** SmartThings API access now goes through Samsung's developer
+  plans, and the free Developer plan is only offered in some countries. It is
+  not offered in Sweden, where this unit is:
+
+  <img src="https://raw.githubusercontent.com/GeneralTgul/ha-samsung-hvac-bus/main/docs/images/smartthings-developer-plan.png" alt="SmartThings Developer plan: Country Not Supported" width="420">
+
+- **The bus is more stable than the cloud.** Through SmartThings the
+  integration regularly lost contact with the unit and filled the log with
+  errors, and the power sensor gave 12 values in a week, all 0 W. Over F1/F2 the unit
+  reports its state the moment it changes, power about once a minute, and
+  nothing leaves the house.
 
 ## What you get
 
@@ -49,7 +68,7 @@ link health (frames, CRC errors, reconnects) and the raw value of every message.
 
 | Part | Notes |
 |---|---|
-| Elfin EW11 (or EW11A) | RS485 to Wi-Fi bridge, 5–18 V DC |
+| Elfin EW11 (or EW11A) **with its RJ45 pigtail** | RS485 to Wi-Fi bridge, 5–18 V DC. Buy it with the pigtail: it ends in a four-screw terminal for A, B, + and − |
 | Two wires to F1/F2 | F1 → A, F2 → B on the EW11 |
 | 12 V supply | Many indoor units have 12 V on a spare connector; otherwise a small 230 V → 12 V module |
 
