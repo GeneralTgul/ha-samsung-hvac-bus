@@ -40,6 +40,9 @@ READBACK = (Msg.POWER, Msg.MODE, Msg.TARGET_TEMP, Msg.FAN_MODE, Msg.ALT_MODE,
 
 PRESET_FIELDS = (Msg.ALT_MODE, Msg.SILENCE)
 
+# Commands that cannot be read back, and the value that shows they worked.
+CONFIRMED_BY = {Msg.FILTER_RESET: (Msg.FILTER_HOURS, 0)}
+
 
 def phase(number: int, writes: dict[int, int]) -> int:
     """Fields in a lower phase are sent, in their own packet, before the rest."""
@@ -193,7 +196,9 @@ class Controller:
 
     async def _execute(self, address: Address, values: dict[int, int], extra_reads: set[int]) -> None:
         wanted = dict(values)
-        readback = set(READBACK) | set(wanted) | extra_reads
+        readback = set(READBACK) | extra_reads
+        for number in wanted:
+            readback.add(CONFIRMED_BY[number][0] if number in CONFIRMED_BY else number)
         for attempt in range(1, self.max_attempts + 1):
             if attempt > 1:
                 self.stats.retries += 1
@@ -217,7 +222,7 @@ class Controller:
                 return
             if reply is not None:
                 await asyncio.sleep(self.reject_recheck)
-                await self._read(address, set(missing))
+                await self._read(address, {CONFIRMED_BY.get(n, (n,))[0] for n in missing})
                 missing = self._missing(address, missing)
                 if missing:
                     self._reject(address, missing, "acknowledged but not applied")
@@ -234,7 +239,14 @@ class Controller:
     def _missing(self, address: Address, values: dict[int, int]) -> dict[int, int]:
         """The values the unit does not report yet."""
         unit = self._state.units.get(address)
-        return {n: v for n, v in values.items() if unit is None or unit.reported(n) != v}
+        if unit is None:
+            return dict(values)
+        missing = {}
+        for number, value in values.items():
+            shown_by, expected = CONFIRMED_BY.get(number, (number, value))
+            if unit.reported(shown_by) != expected:
+                missing[number] = value
+        return missing
 
     def _reject(self, address: Address, values: dict[int, int], why: str) -> None:
         self.stats.rejected += 1

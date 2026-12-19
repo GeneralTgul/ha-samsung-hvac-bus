@@ -77,6 +77,9 @@ class FakeUnit:
             for m in packet.messages:
                 if m.number in self.refuse:
                     continue
+                if m.number == Msg.FILTER_RESET:
+                    self.values[Msg.FILTER_HOURS] = 0  # the reset itself always reads 0xff
+                    continue
                 if m.number == Msg.FAN_MODE and self.values.get(Msg.ALT_MODE):
                     continue  # seen on the AR50F: no fan change under a preset
                 self.values[m.number] = m.value
@@ -101,7 +104,8 @@ class FakeUnit:
 
 
 START = {Msg.POWER: 1, Msg.MODE: 4, Msg.TARGET_TEMP: 240, Msg.FAN_MODE: 0, Msg.ALT_MODE: 2,
-         Msg.SWING_VERTICAL: 0, Msg.SWING_HORIZONTAL: 1, Msg.SILENCE: 0, Msg.DISPLAY: 1}
+         Msg.SWING_VERTICAL: 0, Msg.SWING_HORIZONTAL: 1, Msg.SILENCE: 0, Msg.DISPLAY: 1,
+         Msg.FILTER_HOURS: 1000, Msg.FILTER_RESET: 0xFF}
 
 
 def _setup(**unit_options):
@@ -321,3 +325,35 @@ def test_reads_go_out_when_no_writes_wait():
     state, unit = asyncio.run(run())
     assert [p.data_type for p in unit.sent] == [DataType.READ]
     assert state.units[INDOOR].reported(Msg.DISPLAY) == 1
+
+
+def test_filter_reset_is_confirmed_by_the_hours():
+    # 0x4025 always reads 0xff, so the reset counts as done when 0x4222 reads 0.
+    async def run():
+        state, unit, controller, _ = _setup()
+        controller.start()
+        controller.request(INDOOR, {Msg.FILTER_RESET: 1})
+        await _drain(controller)
+        await controller.stop()
+        return state, unit, controller
+
+    state, unit, controller = asyncio.run(run())
+    assert unit.requests() == [{Msg.FILTER_RESET: 1}]
+    assert controller.stats.confirmed == 1 and controller.stats.retries == 0
+    assert state.units[INDOOR].reported(Msg.FILTER_HOURS) == 0
+    reads = [{m.number for m in p.messages} for p in unit.sent if p.data_type == DataType.READ]
+    assert Msg.FILTER_HOURS in reads[0] and Msg.FILTER_RESET not in reads[0]
+
+
+def test_filter_reset_that_is_ignored_is_not_resent():
+    async def run():
+        state, unit, controller, _ = _setup(refuse={Msg.FILTER_RESET})
+        controller.start()
+        controller.request(INDOOR, {Msg.FILTER_RESET: 1})
+        await _drain(controller)
+        await controller.stop()
+        return unit, controller
+
+    unit, controller = asyncio.run(run())
+    assert unit.requests() == [{Msg.FILTER_RESET: 1}]
+    assert controller.stats.rejected == 1

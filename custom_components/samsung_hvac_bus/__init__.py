@@ -12,7 +12,7 @@ from homeassistant.core import HomeAssistant
 
 from .hub import BusHub
 
-PLATFORMS = [Platform.CLIMATE, Platform.SENSOR, Platform.SWITCH]
+PLATFORMS = [Platform.BINARY_SENSOR, Platform.BUTTON, Platform.CLIMATE, Platform.SENSOR, Platform.SWITCH]
 
 type SamsungBusConfigEntry = ConfigEntry[BusHub]
 

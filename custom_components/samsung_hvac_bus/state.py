@@ -71,7 +71,7 @@ class BusState:
 
 
 # Values that are never in notifications and have to be read every time.
-POLLED = (Msg.DISPLAY,)
+POLLED = (Msg.DISPLAY, Msg.FILTER_HOURS, Msg.FILTER_ALARM)
 
 # Values the indoor entities show. The unit only sends a notification when
 # one changes, so after a restart or reload a steady value (the room
@@ -79,7 +79,7 @@ POLLED = (Msg.DISPLAY,)
 INDOOR_SHOWN = (
     Msg.POWER, Msg.MODE, Msg.FAN_MODE, Msg.SWING_VERTICAL, Msg.SWING_HORIZONTAL,
     Msg.ALT_MODE, Msg.THERMO, Msg.DEFROST, Msg.TARGET_TEMP, Msg.ROOM_TEMP,
-    Msg.EVA_IN_TEMP, Msg.EVA_OUT_TEMP, Msg.HUMIDITY,
+    Msg.EVA_IN_TEMP, Msg.EVA_OUT_TEMP, Msg.HUMIDITY, Msg.FILTER_INTERVAL,
 )
 
 

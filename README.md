@@ -25,6 +25,9 @@ For each **indoor unit**:
 - a display switch (the light on the front of the unit)
 - room temperature, evaporator inlet and outlet temperatures
 - humidity (disabled by default: many wall units report a fixed value)
+- the filter: hours since it was reset, the cleaning interval (500 h on an
+  AR50F), a *needs cleaning* problem sensor (the unit's own alarm) and a
+  *Reset filter* button to press after cleaning it
 
 For each **outdoor unit**:
 - outdoor temperature
@@ -142,9 +145,13 @@ been tried. On an AR50F12C1CHNEE, December 2026:
 | 0x4201 | target temperature × 10 | 24.0 → 24.5 → 24.0, reported |
 | 0x4204 | room temperature × 10 | matched the old cloud history |
 | 0x8217 | outdoor current × 0.1 A | 2.6 A at the same time as 559 W |
+| 0x42e5 | filter cleaning interval, hours | reads 500, the same as the interval in the SmartThings app |
+| 0x4027, 0x4222 | filter alarm and filter hours | read 1 and 1000 h, consistent with each other (1000 ≥ 500); not yet seen going back to 0 |
+| 0x4025 | reset the filter hours (1) | from other projects; not yet tried. The button counts it as done only when 0x4222 reads 0 |
 
-Not exposed yet because they are not verified: the beep setting, the filter
-alarm and reset, and 0x4046 (another quiet mode that clears 0x4060).
+The beep is not on the bus: it follows the sound setting in the SmartThings
+app, also for commands sent over the bus. Not exposed because it is not
+verified: 0x4046 (another quiet mode that clears 0x4060).
 
 ## Development
 

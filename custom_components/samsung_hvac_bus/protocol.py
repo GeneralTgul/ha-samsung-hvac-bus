@@ -80,6 +80,8 @@ class Msg(IntEnum):
     FAN_MODE_REAL = 0x4007
     SWING_VERTICAL = 0x4011
     DISPLAY = 0x4016  # not in notifications: read with a Read request
+    FILTER_RESET = 0x4025  # command only: 1 resets the filter hours; reads 0xff
+    FILTER_ALARM = 0x4027  # 1 when the filter needs cleaning
     THERMO = 0x4028
     DEFROST = 0x402E
     SILENCE = 0x4046
@@ -87,9 +89,11 @@ class Msg(IntEnum):
     ALT_MODE = 0x4060  # the presets: none, sleep, quiet, eco
     SWING_HORIZONTAL = 0x407E
     TARGET_TEMP = 0x4201
+    FILTER_HOURS = 0x4222  # hours since the filter was reset (read only)
     ROOM_TEMP = 0x4204
     EVA_IN_TEMP = 0x4205
     EVA_OUT_TEMP = 0x4206
+    FILTER_INTERVAL = 0x42E5  # cleaning interval in hours (500 on an AR50F)
     OUTDOOR_TEMP = 0x8204
     OUTDOOR_CURRENT = 0x8217
     ERROR_CODE = 0x8235

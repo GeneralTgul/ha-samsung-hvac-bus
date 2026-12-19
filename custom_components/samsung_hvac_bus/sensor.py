@@ -18,6 +18,7 @@ from homeassistant.const import (
     UnitOfEnergy,
     UnitOfPower,
     UnitOfTemperature,
+    UnitOfTime,
 )
 from homeassistant.core import HomeAssistant, callback
 from homeassistant.helpers.entity_platform import AddEntitiesCallback
@@ -59,6 +60,15 @@ INDOOR_SENSORS = (
                          state_class=SensorStateClass.MEASUREMENT,
                          native_unit_of_measurement=PERCENTAGE, message=Msg.HUMIDITY,
                          entity_registry_enabled_default=False),
+    # Not in notifications: read with a Read request on every poll.
+    BusSensorDescription(key="filter_hours", translation_key="filter_hours",
+                         message=Msg.FILTER_HOURS, device_class=SensorDeviceClass.DURATION,
+                         state_class=SensorStateClass.TOTAL_INCREASING,
+                         native_unit_of_measurement=UnitOfTime.HOURS, icon="mdi:air-filter"),
+    BusSensorDescription(key="filter_interval", translation_key="filter_interval",
+                         message=Msg.FILTER_INTERVAL, device_class=SensorDeviceClass.DURATION,
+                         native_unit_of_measurement=UnitOfTime.HOURS,
+                         entity_category=EntityCategory.DIAGNOSTIC, icon="mdi:air-filter"),
 )
 
 OUTDOOR_SENSORS = (

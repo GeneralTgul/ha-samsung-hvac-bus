@@ -42,6 +42,12 @@
       },
       "current": {
         "name": "Current"
+      },
+      "filter_hours": {
+        "name": "Filter hours"
+      },
+      "filter_interval": {
+        "name": "Filter cleaning interval"
       }
     },
     "switch": {
@@ -61,6 +67,16 @@
             }
           }
         }
+      }
+    },
+    "binary_sensor": {
+      "filter_alarm": {
+        "name": "Filter needs cleaning"
+      }
+    },
+    "button": {
+      "filter_reset": {
+        "name": "Reset filter"
       }
     }
   }
