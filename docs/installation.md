@@ -40,7 +40,7 @@ The terminal block has **1(L), 2(N), F1 and F2**. There are no V1/V2 terminals,
 so there is no 12 V on the block itself. F1/F2 is the RS485 bus between the
 indoor and outdoor unit (9600 baud, 8 data bits, even parity).
 
-![Terminal block 1(L), 2(N), F1, F2, and the spare connector to the left (here already wired)](images/terminal-block.jpg)
+![Terminal block 1(L), 2(N), F1, F2, and the spare connector to the left](images/terminal-block.jpg)
 
 To the left hangs a loose white multi-pin connector (2.0 mm pitch, 14 holes)
 that is not plugged into anything. It is the Sub PBA connector for accessories.
@@ -54,7 +54,12 @@ round: the pin under the black probe is then +12 V. Note which pins they are,
 then switch the power off at the fuse before wiring. Solid-core wire from an installation network cable pushes
 straight into the connector's holes and holds without a matching plug.
 
-![Measuring on the spare connector](images/measure-12v.jpg)
+The photo below was taken after the installation, so the bus and power wires
+are already in place; before wiring, only the loose connector hangs there. A
+probe tip does not reach into the holes where the wires go, so measure on the
+small metal contacts on the side of the connector, as in the photo.
+
+![Measuring on the contacts on the side of the spare connector](images/measure-12v.jpg)
 
 ![The multimeter reads −12.85 V: the probes were the other way round](images/multimeter-12v.jpg)
 
@@ -86,7 +91,13 @@ straight into the connector's holes and holds without a matching plug.
 
    ![The pigtail plugged into the EW11](images/ew11-connected.jpg)
 
-   I placed it on top of one of the unit's wall brackets. The cable length
+   ![Wired: the bus wires under F1 and F2, power from pins 9 and 10 of the spare connector](images/wired.jpg)
+
+   No termination resistor is needed: the bus is already terminated. The
+   extra cable with a button on the pigtail is the EW11's *Reload* button; a
+   press longer than 4 seconds restores factory settings, so leave it alone.
+
+   I placed the EW11 on top of one of the unit's wall brackets. The cable length
    suited that spot, the EW11 stays put there, and the unit's plastic casing
    keeps it from falling down. A piece of double-sided tape underneath stops
    it from vibrating and making noise.
@@ -95,12 +106,6 @@ straight into the connector's holes and holds without a matching plug.
 
 5. Close the cover, clip the front panel back and switch the breaker on. The
    EW11 should light up.
-
-![The finished installation: the bus wires under F1 and F2, power from the spare connector](images/installation.jpg)
-
-No termination resistor is needed: the bus is already terminated. The extra
-cable with a button on the pigtail is the EW11's *Reload* button; a press longer
-than 4 seconds restores factory settings, so leave it alone.
 
 ## 4. Set up the EW11
 
