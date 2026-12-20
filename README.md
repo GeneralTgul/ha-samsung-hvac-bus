@@ -107,7 +107,7 @@ link health (frames, CRC errors, reconnects) and the raw value of every message.
 
 ![Wiring: F1 to A, 12 V to + and −, F2 to B](https://raw.githubusercontent.com/GeneralTgul/ha-samsung-hvac-bus/main/docs/images/wiring.png)
 
-![A finished installation in a Samsung AR70F wall unit](https://raw.githubusercontent.com/GeneralTgul/ha-samsung-hvac-bus/main/docs/images/installation.jpg)
+![Wired in a Samsung AR70F wall unit: the bus wires under F1 and F2, power from pins 9 and 10 of the spare connector](https://raw.githubusercontent.com/GeneralTgul/ha-samsung-hvac-bus/main/docs/images/wired.jpg)
 
 F1/F2 carries the bus between indoor and outdoor unit; it is low-voltage
 signalling, but it sits on the same terminal block as mains. **Switch off the

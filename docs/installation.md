@@ -89,9 +89,9 @@ small metal contacts on the side of the connector, as in the photo.
 4. Plug the pigtail into the EW11. The EW11 does not fit under the metal
    cover.
 
-   ![The pigtail plugged into the EW11](images/ew11-connected.jpg)
-
    ![Wired: the bus wires under F1 and F2, power from pins 9 and 10 of the spare connector](images/wired.jpg)
+
+   ![The pigtail plugged into the EW11](images/ew11-connected.jpg)
 
    No termination resistor is needed: the bus is already terminated. The
    extra cable with a button on the pigtail is the EW11's *Reload* button; a
