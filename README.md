@@ -9,6 +9,23 @@ Your system must use Samsung's **NASA** protocol. **F1** and **F2** are the term
 for the communication bus between the indoor and outdoor units. Home Assistant
 connects to this bus over TCP through an RS485 network bridge such as the **Elfin EW11**.
 
+## Quick start
+
+You'll need Home Assistant 2026.12 or later and a Samsung unit that uses NASA on F1/F2.
+
+1. **Connect the bridge.** Switch off the breaker before opening the unit.
+   Follow the [wiring guide](docs/installation.md) for the Elfin EW11.
+2. **[Set up the EW11](docs/installation.md#4-set-up-the-ew11).** Join your Wi-Fi,
+   reserve the bridge's IP address and select **9600 8E1** (even parity),
+   half duplex, **TCP server** on port **8899**.
+3. **[Install Samsung HVAC Bus](#installation)** via HACS or manually, then
+   restart Home Assistant.
+4. Go to **Settings → Devices & services → Add integration → Samsung HVAC Bus**.
+   Enter the bridge's IP address and port **8899**. Setup finishes when the
+   first valid NASA packet arrives. Units appear automatically as they send data.
+
+## Status and compatibility
+
 > **Status: 0.3, control and filter.** Power, mode, target temperature, fan,
 > swing, presets and the display light are sent over the bus, and the filter
 > hours, alarm and reset are read and sent the same way. Each command was
