@@ -40,7 +40,7 @@ The terminal block has **1(L), 2(N), F1 and F2**. There are no V1/V2 terminals,
 so there is no 12 V on the block itself. F1/F2 is the RS485 bus between the
 indoor and outdoor unit (9600 baud, 8 data bits, even parity).
 
-![Terminal block 1(L), 2(N), F1, F2, and the spare connector to the left](images/terminal-block.jpg)
+![Terminal block 1(L), 2(N), F1, F2, and the spare connector to the left](images/terminal-block-unwired.jpg)
 
 To the left hangs a loose white multi-pin connector (2.0 mm pitch, 14 holes)
 that is not plugged into anything. It is the Sub PBA connector for accessories.
