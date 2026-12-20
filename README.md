@@ -1,6 +1,6 @@
 ![Samsung HVAC Bus (NASA) banner](https://raw.githubusercontent.com/GeneralTgul/ha-samsung-hvac-bus/main/assets/banner.png)
 
-[![Open your Home Assistant instance and open this repository in the store.](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=GeneralTgul&repository=ha-samsung-hvac-bus&category=integration)
+[![Open Samsung HVAC Bus in Marketplace](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=GeneralTgul&repository=ha-samsung-hvac-bus&category=integration)
 
 # Samsung HVAC Bus (NASA) for Home Assistant
 
@@ -18,7 +18,7 @@ You'll need Home Assistant 2026.12 or later and a Samsung unit that uses NASA on
 2. **[Set up the EW11](docs/installation.md#4-set-up-the-ew11).** Join your Wi-Fi,
    reserve the bridge's IP address and select **9600 8E1** (even parity),
    half duplex, **TCP server** on port **8899**.
-3. **[Install Samsung HVAC Bus](#installation)** via HACS or manually, then
+3. **[Install Samsung HVAC Bus](#installation)** via Marketplace or manually, then
    restart Home Assistant.
 4. Go to **Settings → Devices & services → Add integration → Samsung HVAC Bus**.
    Enter the bridge's IP address and port **8899**. Setup finishes when the
@@ -143,8 +143,8 @@ Keep the access point enabled until you can sign in over your own network.
 
 Requires Home Assistant 2026.12 or later.
 
-1. Click the button at the top to open this repository in your Home Assistant's
-   store, or add `https://github.com/GeneralTgul/ha-samsung-hvac-bus` there as a
+1. Click the button at the top to open this repository in Marketplace,
+   or add `https://github.com/GeneralTgul/ha-samsung-hvac-bus` there as a
    custom repository (type: integration), and install it. Or copy `custom_components/samsung_hvac_bus`
    into your `config/custom_components` folder.
 2. Restart Home Assistant.
