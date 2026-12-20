@@ -2,7 +2,7 @@
 
 The two request vectors come from the ESPHome component's test suite
 (esphome_samsung_hvac_bus, MIT). The capture is 40 seconds of real traffic
-from a Samsung AR50F wall unit, recorded through an Elfin EW11.
+from a Samsung AR70F wall unit, recorded through an Elfin EW11.
 """
 
 from __future__ import annotations

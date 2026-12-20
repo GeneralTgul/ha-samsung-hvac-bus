@@ -93,7 +93,7 @@ class Msg(IntEnum):
     ROOM_TEMP = 0x4204
     EVA_IN_TEMP = 0x4205
     EVA_OUT_TEMP = 0x4206
-    FILTER_INTERVAL = 0x42E5  # cleaning interval in hours (500 on an AR50F)
+    FILTER_INTERVAL = 0x42E5  # cleaning interval in hours (500 on an AR70F)
     OUTDOOR_TEMP = 0x8204
     OUTDOOR_CURRENT = 0x8217
     ERROR_CODE = 0x8235
@@ -108,7 +108,7 @@ MODE_DRY = 2
 MODE_FAN = 3
 MODE_HEAT = 4
 
-# Preset values on the wire (0x4060), each accepted by an AR50F in heat mode.
+# Preset values on the wire (0x4060), each accepted by an AR70F in heat mode.
 # 9 (WindFree in other projects) is acknowledged but not applied there.
 ALT_NONE = 0
 ALT_SLEEP = 1

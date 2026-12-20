@@ -1,13 +1,15 @@
 # Installation guide
 
-How the integration was installed on a Samsung **AR50F12C1CHNEE** (Nordic Airise
-S2) wall unit with an **Elfin EW11**. Other Samsung indoor units with an F1/F2
+How the integration was installed on a Samsung **AR70F12CABWNEE** (Nordic WindFree
+Geo S2) wall unit with an **Elfin EW11**. Other Samsung indoor units with an F1/F2
 terminal are wired the same way, but the location of the terminal block and the
 spare 12 V connector can differ: check your unit's installation manual.
 
 > **Safety.** The F1/F2 terminals sit next to L and N, which carry 230 V.
 > Switch off the breaker before you open the unit. Opening the terminal cover
 > may affect your warranty.
+
+![The indoor unit with the front panel on](images/unit-closed.jpg)
 
 ## Parts
 
@@ -26,6 +28,8 @@ No 230 V to 12 V supply is needed on this unit: it has 12 V on a spare connector
 Remove the front panel's lower edge. The terminal block is behind a metal cover
 at the bottom right; slide it towards *OPEN* after removing its screw.
 
+![The front panel's lower edge removed: the terminal block is at the bottom right](images/front-panel-off.jpg)
+
 ![The metal cover over the terminal block](images/terminal-cover.jpg)
 
 ## 2. Find F1, F2 and 12 V
@@ -34,7 +38,7 @@ The terminal block has **1(L), 2(N), F1 and F2**. There are no V1/V2 terminals,
 so there is no 12 V on the block itself. F1/F2 is the RS485 bus between the
 indoor and outdoor unit (9600 baud, 8 data bits, even parity).
 
-![Terminal block: 1(L), 2(N), F1, F2](images/terminal-block.jpg)
+![Terminal block 1(L), 2(N), F1, F2, and the spare connector to the left (here already wired)](images/terminal-block.jpg)
 
 To the left hangs a loose white multi-pin connector (2.0 mm pitch, 14 holes)
 that is not plugged into anything. It is the Sub PBA connector for accessories.
@@ -43,9 +47,14 @@ On this unit it has **+12 V on pin 10 (pink) and ground on pin 9 (white)**.
 **Measure before you connect anything.** The pin-out can differ between models
 and revisions. With the unit powered, set a multimeter to DC volts, put the
 black probe on a ground pin and touch the other pins with the red probe until
-you read about 12 V. Note which pins they are, then switch the power off at the
-fuse before wiring. Solid-core wire from an installation network cable pushes
+you read about 12 V. A minus sign only means the probes are the other way
+round: the pin under the black probe is then +12 V. Note which pins they are,
+then switch the power off at the fuse before wiring. Solid-core wire from an installation network cable pushes
 straight into the connector's holes and holds without a matching plug.
+
+![Measuring on the spare connector](images/measure-12v.jpg)
+
+![The multimeter reads −12.85 V: the probes were the other way round](images/multimeter-12v.jpg)
 
 ## 3. Wire it
 
@@ -70,8 +79,18 @@ straight into the connector's holes and holds without a matching plug.
 
 ![The pigtail terminal, marked A + − B](images/ew11-pigtail.jpg)
 
-4. Plug the pigtail into the EW11. If Wi-Fi is weak inside the unit, place the
-   EW11 outside the metal cover.
+4. Plug the pigtail into the EW11. The EW11 does not fit under the metal
+   cover.
+
+   ![The pigtail plugged into the EW11](images/ew11-connected.jpg)
+
+   I placed it on top of one of the unit's wall brackets. The cable length
+   suited that spot, the EW11 stays put there, and the unit's plastic casing
+   keeps it from falling down. A piece of double-sided tape underneath stops
+   it from vibrating and making noise.
+
+   ![The EW11 on the wall bracket behind the unit](images/ew11-placement.jpg)
+
 5. Close the cover, clip the front panel back and switch the breaker on. The
    EW11 should light up.
 

@@ -14,14 +14,14 @@ connects to this bus over TCP through an RS485 network bridge such as the **Elfi
 > hours, alarm and reset are read and sent the same way. Each command was
 > tried on the unit below before it went in.
 
-Tested on: Samsung AR50F12C1CHNEE (Nordic Airise S2) with an Elfin EW11.
+Tested on: Samsung AR70F12CABWNEE (Nordic WindFree Geo S2) with an Elfin EW11.
 
 **Should work on** any Samsung unit that talks NASA on F1/F2. Only the unit
 above has been tested with this integration; the rest is what other projects
 report, so treat it as likely, not proven:
 
-- **Expected, same family:** the other sizes of the AR50F series (Nordic
-  Airise S2), which most likely use the same electronics.
+- **Expected, same family:** the other sizes of the AR70F CA series (Nordic
+  WindFree Geo S2), which most likely use the same electronics.
 - **Wall units reported working over NASA** by the ESPHome project
   ([compatibility list](https://github.com/omerfaruk-aran/esphome_samsung_hvac_bus/blob/main/docs_src/wiki/Compatibility.md)):
   AR07TXFCAWKNEU, AR09TXFCAWKNEU, AR12TSFABWKNCV, AR12TSFACWKX,
@@ -77,8 +77,8 @@ For each **indoor unit**:
 - a display switch (the light on the front of the unit)
 - room temperature, evaporator inlet and outlet temperatures
 - humidity (disabled by default: many wall units report a fixed value)
-- the filter: hours since it was reset, the cleaning interval (500 h on an
-  AR50F), a *needs cleaning* problem sensor (the unit's own alarm) and a
+- the filter: hours since it was reset, the cleaning interval (500 h on the
+  tested unit), a *needs cleaning* problem sensor (the unit's own alarm) and a
   *Reset filter* button to press after cleaning it
 
 For each **outdoor unit**:
@@ -107,7 +107,7 @@ link health (frames, CRC errors, reconnects) and the raw value of every message.
 
 ![Wiring: F1 to A, 12 V to + and −, F2 to B](https://raw.githubusercontent.com/GeneralTgul/ha-samsung-hvac-bus/main/docs/images/wiring.png)
 
-![A finished installation in a Samsung AR50F wall unit](https://raw.githubusercontent.com/GeneralTgul/ha-samsung-hvac-bus/main/docs/images/installation.jpg)
+![A finished installation in a Samsung AR70F wall unit](https://raw.githubusercontent.com/GeneralTgul/ha-samsung-hvac-bus/main/docs/images/installation.jpg)
 
 F1/F2 carries the bus between indoor and outdoor unit; it is low-voltage
 signalling, but it sits on the same terminal block as mains. **Switch off the
@@ -171,7 +171,7 @@ Requires Home Assistant 2026.12 or later.
 Every message number and scale used here is checked against a real unit
 (captures in `tests/fixtures`, and commands sent to the unit while watching
 the bus). Information from other projects is treated as a hint until it has
-been tried. On an AR50F12C1CHNEE, December 2026:
+been tried. On an AR70F12CABWNEE, December 2026:
 
 | Message | Meaning | How it was verified |
 |---|---|---|

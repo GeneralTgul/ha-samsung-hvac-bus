@@ -1,6 +1,6 @@
 """Tests for sending: the frames, the queue and the confirmation rules.
 
-The frame vectors are requests that an AR50F accepted on 2026-12-19 (each was
+The frame vectors are requests that an AR70F accepted on 2026-12-19 (each was
 acknowledged and the new value was reported back). The capture holds the bus
 traffic around one of them: the ack and the notification with the new value.
 """
@@ -81,10 +81,10 @@ class FakeUnit:
                     self.values[Msg.FILTER_HOURS] = 0  # the reset itself always reads 0xff
                     continue
                 if m.number == Msg.FAN_MODE and self.values.get(Msg.ALT_MODE):
-                    continue  # seen on the AR50F: no fan change under a preset
+                    continue  # seen on the AR70F: no fan change under a preset
                 self.values[m.number] = m.value
                 if self.side_effects and m.number in (Msg.MODE, Msg.POWER):
-                    self.values[Msg.ALT_MODE] = 0  # seen on the AR50F
+                    self.values[Msg.ALT_MODE] = 0  # seen on the AR70F
             self._reply(packet, DataType.ACK, [])
         elif packet.data_type == DataType.READ:
             messages = [protocol.Message.make(m.number, self.values.get(m.number, 0)) for m in packet.messages]
@@ -360,7 +360,7 @@ def test_filter_reset_that_is_ignored_is_not_resent():
 
 
 def test_reads_are_split_into_small_packets():
-    # A Read with 15 or more values gets no answer from an AR50F.
+    # A Read with 15 or more values gets no answer from an AR70F.
     async def run():
         state, unit, controller, _ = _setup()
         controller.start()

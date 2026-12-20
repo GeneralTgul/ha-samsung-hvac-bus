@@ -20,7 +20,7 @@ STALE_AFTER = 300.0
 # inside a burst, so a frame is only written after a longer silence.
 QUIET_GAP = 0.25
 QUIET_MAX_WAIT = 10.0
-# An AR50F acknowledges a request within 0.1-0.3 s and answers a read within
+# An AR70F acknowledges a request within 0.1-0.3 s and answers a read within
 # about 0.15 s. About one packet in ten (requests and reads alike, whatever
 # the silence before it) gets no answer at all. A lost request is read back
 # and only sent again when the old value is still there; reads are repeated.

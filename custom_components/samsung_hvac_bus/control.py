@@ -2,7 +2,7 @@
 
 This module does not import Home Assistant, so it can be tested on its own.
 
-How a change is sent (each rule was learned on a real AR50F):
+How a change is sent (each rule was learned on a real AR70F):
 - Changes asked for while another packet is on its way are merged per unit
   and go out together in the next packet.
 - A Request is sent once. The unit acknowledges it within a few hundred ms.
@@ -40,7 +40,7 @@ READBACK = (Msg.POWER, Msg.MODE, Msg.TARGET_TEMP, Msg.FAN_MODE, Msg.ALT_MODE,
 
 PRESET_FIELDS = (Msg.ALT_MODE, Msg.SILENCE)
 
-# An AR50F answers a Read with up to 14 values and ignores one with 15 or more
+# An AR70F answers a Read with up to 14 values and ignores one with 15 or more
 # (tested 2026-12-19). Stay well below that.
 MAX_READ = 10
 
