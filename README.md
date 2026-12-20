@@ -118,22 +118,9 @@ has photos of each step, where to find 12 V and how to set up the EW11.
 
 ## EW11 settings
 
-| Setting | Value |
-|---|---|
-| Baud rate | 9600 |
-| Data bits | 8 |
-| Parity | **Even** |
-| Stop bits | 1 |
-| Flow control | Half duplex |
-| Socket | TCP server, port 8899 |
-
-Even parity matters: with no parity most frames arrive with CRC errors.
-
-Harden the bridge while you are in its web interface: change the admin
-password, use STA mode only (no access point), and turn off its cloud features.
-Port 8899 accepts commands from anyone who can reach it, so let only Home
-Assistant reach it if your router can. Give it a fixed address in your router.
-The [installation guide](docs/installation.md#harden-the-ew11) has the details.
+Follow [Set up the EW11](docs/installation.md#4-set-up-the-ew11) to join
+Wi-Fi, configure the serial port and TCP server, and secure the bridge.
+Keep the access point enabled until you can sign in over your own network.
 
 ## Installation
 
