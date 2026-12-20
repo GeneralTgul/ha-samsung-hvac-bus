@@ -25,10 +25,12 @@ No 230 V to 12 V supply is needed on this unit: it has 12 V on a spare connector
 
 ## 1. Open the terminal cover
 
-Remove the front panel's lower edge. The terminal block is behind a metal cover
-at the bottom right; slide it towards *OPEN* after removing its screw.
+Remove the front panel's lower edge. The terminal block sits at the bottom
+right, marked in red.
 
-![The front panel's lower edge removed: the terminal block is at the bottom right](images/front-panel-off.jpg)
+![The front panel's lower edge removed, the terminal block marked in red at the bottom right](images/front-panel-off.jpg)
+
+It is behind a metal cover: remove its screw and slide it towards *OPEN*.
 
 ![The metal cover over the terminal block](images/terminal-cover.jpg)
 
