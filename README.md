@@ -5,9 +5,9 @@
 # Samsung HVAC Bus (NASA) for Home Assistant
 
 Monitor and control your Samsung air conditioner or heat pump locally in Home Assistant, without a cloud account.
-It requires a unit that talks Samsung's **NASA** protocol on the F1/F2 indoor–outdoor bus. An RS485 to
-network bridge such as an **Elfin EW11** sits on F1/F2, and Home Assistant
-talks to the bus over TCP.
+Your system must use Samsung's **NASA** protocol. **F1** and **F2** are the terminals
+for the communication bus between the indoor and outdoor units. Home Assistant
+connects to this bus over TCP through an RS485 network bridge such as the **Elfin EW11**.
 
 > **Status: 0.3, control and filter.** Power, mode, target temperature, fan,
 > swing, presets and the display light are sent over the bus, and the filter
