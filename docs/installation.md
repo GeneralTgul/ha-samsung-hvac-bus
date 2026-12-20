@@ -83,7 +83,27 @@ than 4 seconds restores factory settings, so leave it alone.
 
 ## 4. Set up the EW11
 
-Connect to the EW11's own access point, open its web interface and set:
+### Initial setup
+
+1. On your phone or computer, join the EW11's open Wi-Fi network. Look for
+   `EW11_XXXX`, where `XXXX` is the last four characters of its MAC address.
+   Stay connected even if your device reports no internet access.
+2. Open [http://10.10.100.254](http://10.10.100.254) in a browser. Sign in
+   with `admin` for both the username and password.
+3. Open **System Setting** and select **AP + STA**. This keeps the EW11's
+   access point available if it can't join your Wi-Fi.
+4. Click **Scan**, select your Wi-Fi network and enter its password.
+   Click **Save** at the bottom of the page.
+5. Restart the EW11 so it joins your network. Reconnect your phone or
+   computer to that network.
+6. Find the EW11 in your router's client list and reserve its IP address.
+   Open that address in your browser and sign in again. If you can't reach
+   it, reconnect to the EW11's access point and check the Wi-Fi settings
+   at `10.10.100.254` before disabling the access point.
+
+### Serial and TCP settings
+
+Configure the serial port and TCP server as follows:
 
 | Setting | Value |
 |---|---|
@@ -93,9 +113,8 @@ Connect to the EW11's own access point, open its web interface and set:
 | Stop bits | 1 |
 | Flow control | Half duplex |
 | Socket | TCP server, port 8899 |
-| Wi-Fi | STA (join your network) |
 
-Give it a fixed address in your router, then harden it (below).
+Save the settings.
 
 ### Harden the EW11
 
