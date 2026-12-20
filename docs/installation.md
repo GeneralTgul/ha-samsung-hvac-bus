@@ -114,7 +114,7 @@ Configure the serial port and TCP server as follows:
 | Flow control | Half duplex |
 | Socket | TCP server, port 8899 |
 
-Save the settings.
+Save the settings. With no parity, most frames fail the CRC check.
 
 ### Harden the EW11
 
@@ -150,4 +150,4 @@ show up here.
 |---|---|
 | Setup says it connected but no packets arrived | A and B swapped, or the EW11 is not set to 9600 8E1 |
 | Diagnostics show many CRC errors | parity is not set to Even |
-| Room temperature is empty after a restart | the indoor unit only sends it every few minutes; wait |
+| Room temperature is empty after a restart | The integration requests missing values when it discovers the unit. If the temperature stays empty, check the connection and diagnostics for CRC errors. |
